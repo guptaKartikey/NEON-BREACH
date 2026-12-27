@@ -853,6 +853,24 @@ body.state-alert .warning-scan-bar,
   transition: width 0.4s linear;
 }
 
+/* Post-Countdown Black Screen */
+.black-screen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: #000000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.black-screen-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 /* Global Alert State Overrides */
 body.state-alert .top-nav {
   border-color: var(--border-red);

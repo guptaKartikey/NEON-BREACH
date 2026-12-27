@@ -61,6 +61,7 @@
       this.countdownOverlayEl = document.getElementById('countdown-overlay');
       this.countdownNumEl = document.getElementById('countdown-number');
       this.countdownBarEl = document.getElementById('countdown-bar-fill');
+      this.blackScreenOverlayEl = document.getElementById('black-screen-overlay');
 
       this.timers = [];
       this.scanInterval = null;
@@ -255,26 +256,15 @@
         this.countdownOverlayEl.setAttribute('aria-hidden', 'true');
       }
 
-      if (this.navConnEl) this.navConnEl.textContent = 'ENCRYPTED';
-      if (this.navNetEl) this.navNetEl.textContent = 'ACTIVE';
-      if (this.scanBadgeEl) this.scanBadgeEl.textContent = '00%';
+      if (this.blackScreenOverlayEl) {
+        this.blackScreenOverlayEl.classList.add('is-active');
+        this.blackScreenOverlayEl.setAttribute('aria-hidden', 'false');
+      }
 
-      this.matrix.setAlertMode(false);
-      this.dashboard.setThreatLevel('nominal');
-      this.setWarningPanel(
-        'FAIL-SAFE ENGAGED',
-        'SEC-LVL // RECOVERING',
-        'Session rerouted through backup encrypted channel. Telemetry active.',
-        false
-      );
-
-      this.terminal.enqueue('[SYS] Fail-safe protocol engaged — re-establishing encrypted channel...', 'white', 14);
-      this.terminal.enqueue('[NET] Backup node synchronized. Resuming continuous monitoring.', 'green', 14);
-      this.dashboard.pushActivity('Fail-safe recovery complete', 'nominal');
-
-      this.schedule(() => {
-        this.runStageTwo();
-      }, 2600);
+      this.clearTimers();
+      if (this.audio) this.audio.stopAmbience();
+      if (this.matrix) this.matrix.stop();
+      if (this.dashboard) this.dashboard.stop();
     }
 
     destroy() {
