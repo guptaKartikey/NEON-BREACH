@@ -126,14 +126,29 @@
       if (this.navConnEl) this.navConnEl.textContent = 'ESTABLISHING';
       if (this.navNetEl) this.navNetEl.textContent = 'SYNC';
 
-      this.terminal.enqueueBatch(STAGE_ONE_LINES, 520);
+      const envLine = this.buildSafeEnvTelemetry();
+      this.terminal.enqueueBatch([...STAGE_ONE_LINES, envLine], 520);
 
       this.schedule(() => {
         if (this.navConnEl) this.navConnEl.textContent = 'ENCRYPTED';
         if (this.navNetEl) this.navNetEl.textContent = 'ACTIVE';
         this.dashboard.pushActivity('Encrypted channel established', 'nominal');
         this.runStageTwo();
-      }, 4200);
+      }, 4600);
+    }
+
+    buildSafeEnvTelemetry() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cores = navigator.hardwareConcurrency || 4;
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      const conn = navigator.connection && navigator.connection.effectiveType
+        ? navigator.connection.effectiveType.toUpperCase()
+        : 'TLS';
+      return {
+        text: `[ENV] Viewport: ${w}x${h} | Threads: ${cores} | TZ: ${tz} | Link: ${conn}`,
+        category: 'white',
+      };
     }
 
     /* Stage 2 – Terminal Activity */
@@ -203,7 +218,10 @@
           this.setWarningPanel(alert.badge, alert.code, alert.msg, true);
           this.terminal.enqueue(`[ALERT] ${alert.badge}: ${alert.msg}`, 'red', 12);
           this.dashboard.pushActivity(alert.badge, 'alert');
-          if (this.audio) this.audio.playWarningAlarm();
+          if (this.audio) {
+            this.audio.playWarningAlarm();
+            this.audio.vibrate([70, 40, 90]);
+          }
         }, idx * 1450);
       });
 
@@ -233,6 +251,7 @@
         }
         if (this.audio) {
           this.audio.playCountdownTick(count);
+          this.audio.vibrate(count <= 3 ? [60, 30, 60] : 35);
         }
       };
 
@@ -256,15 +275,21 @@
         this.countdownOverlayEl.setAttribute('aria-hidden', 'true');
       }
 
-      if (this.blackScreenOverlayEl) {
-        this.blackScreenOverlayEl.classList.add('is-active');
-        this.blackScreenOverlayEl.setAttribute('aria-hidden', 'false');
+      this.clearTimers();
+      document.body.classList.add('state-poweroff');
+      if (this.audio) {
+        this.audio.playPowerOff();
+        this.audio.stopAmbience();
       }
 
-      this.clearTimers();
-      if (this.audio) this.audio.stopAmbience();
-      if (this.matrix) this.matrix.stop();
-      if (this.dashboard) this.dashboard.stop();
+      setTimeout(() => {
+        if (this.blackScreenOverlayEl) {
+          this.blackScreenOverlayEl.classList.add('is-active');
+          this.blackScreenOverlayEl.setAttribute('aria-hidden', 'false');
+        }
+        if (this.matrix) this.matrix.stop();
+        if (this.dashboard) this.dashboard.stop();
+      }, 320);
     }
 
     destroy() {

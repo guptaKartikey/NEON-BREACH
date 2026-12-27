@@ -210,6 +210,33 @@
       const freq = isUrgent ? 1040 : 580;
       this.playBeep(freq, isUrgent ? 0.16 : 0.1);
     }
+
+    playPowerOff() {
+      if (!this.isReady()) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.32);
+
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    }
+
+    vibrate(pattern) {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(pattern);
+        } catch (_) {}
+      }
+    }
   }
 
   global.NeonAudio = SoundEngine;

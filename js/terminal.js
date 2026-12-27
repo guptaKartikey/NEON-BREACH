@@ -18,6 +18,8 @@
       this.outputEl = document.getElementById(options.outputId);
       this.bufferEl = document.getElementById(options.bufferId);
       this.lineCountEl = document.getElementById(options.lineCountId);
+      this.promptLineEl = document.getElementById('terminal-prompt-line');
+      this.inputEl = document.getElementById('terminal-user-input');
       this.viewportEl = this.outputEl ? this.outputEl.parentElement : null;
       this.audio = options.audio || null;
 
@@ -25,6 +27,57 @@
       this.isTyping = false;
       this.typingTimer = null;
       this.totalLines = 0;
+
+      this.bindInteractivePrompt();
+    }
+
+    bindInteractivePrompt() {
+      if (!this.inputEl || !this.promptLineEl) return;
+
+      this.promptLineEl.addEventListener('click', () => {
+        this.inputEl.classList.add('is-focused');
+        this.inputEl.focus();
+      });
+
+      this.inputEl.addEventListener('blur', () => {
+        if (!this.inputEl.value) {
+          this.inputEl.classList.remove('is-focused');
+        }
+      });
+
+      this.inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const cmd = this.inputEl.value.trim();
+          this.inputEl.value = '';
+          if (cmd) {
+            this.handleCommand(cmd);
+          }
+        }
+      });
+    }
+
+    handleCommand(rawCmd) {
+      const cmd = rawCmd.toLowerCase();
+      this.commitLine(`root@neon-breach:~# ${rawCmd}`, 'white');
+
+      if (cmd === 'clear') {
+        if (this.outputEl) this.outputEl.innerHTML = '';
+        if (this.lineCountEl) this.lineCountEl.textContent = 'BUFFER: 000 LINES';
+        return;
+      }
+
+      if (cmd === 'help') {
+        this.enqueue('[CMD] Available: help | status | scan | trace | clear', 'green', 10);
+      } else if (cmd === 'status') {
+        this.enqueue('[SYS] NODE-09 online // AES-256-GCM tunnel active // Perimeter armed', 'white', 10);
+      } else if (cmd === 'scan') {
+        this.enqueue('[SCAN] Manual heuristic sweep initiated across active interfaces...', 'yellow', 10);
+      } else if (cmd === 'trace') {
+        this.enqueue('[NET] Route: NODE-09 -> RELAY-04 -> PROXY-X -> CORE-SEC (12ms)', 'green', 10);
+      } else {
+        this.enqueue(`[ERR] Unknown directive "${rawCmd}". Type "help" for commands.`, 'yellow', 10);
+      }
     }
 
     formatTime() {

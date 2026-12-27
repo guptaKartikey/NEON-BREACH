@@ -12,6 +12,10 @@
       this.threatLevel = 'nominal'; // 'nominal' | 'scanning' | 'alert'
       this.feedEl = document.getElementById('activity-feed');
       this.modeTagEl = document.getElementById('dashboard-mode-tag');
+      this.hexEl = document.getElementById('hex-stream-output');
+      this.topoTagEl = document.getElementById('topology-status-tag');
+      this.hexLines = [];
+      this.hexOffset = 0x00a0;
       this.timer = null;
 
       this.cards = {
@@ -42,6 +46,10 @@
       if (this.modeTagEl) {
         this.modeTagEl.textContent =
           level === 'alert' ? 'ALERT' : level === 'scanning' ? 'SCAN' : 'LIVE';
+      }
+      if (this.topoTagEl) {
+        this.topoTagEl.textContent =
+          level === 'alert' ? 'REROUTE' : level === 'scanning' ? 'INSPECT' : 'ROUTING';
       }
 
       Object.values(this.cards).forEach((card) => {
@@ -104,6 +112,23 @@
         if (valEl) valEl.textContent = `${pct.toFixed(0)}%`;
         if (barEl) barEl.style.width = `${pct.toFixed(0)}%`;
       }
+
+      this.updateHexStream();
+    }
+
+    updateHexStream() {
+      if (!this.hexEl) return;
+      const bytes = [];
+      for (let i = 0; i < 8; i++) {
+        bytes.push(Math.floor(Math.random() * 256).toString(16).toUpperCase().padStart(2, '0'));
+      }
+      const addr = `0x${this.hexOffset.toString(16).toUpperCase().padStart(4, '0')}`;
+      this.hexOffset = (this.hexOffset + 8) & 0xffff;
+      this.hexLines.push(`${addr}: ${bytes.slice(0, 4).join(' ')}  ${bytes.slice(4).join(' ')}`);
+      if (this.hexLines.length > 3) {
+        this.hexLines.shift();
+      }
+      this.hexEl.textContent = this.hexLines.join('\n');
     }
 
     pushActivity(message, level = 'nominal') {

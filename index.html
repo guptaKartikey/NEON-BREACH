@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#020503" />
   <meta name="description" content="NEON BREACH // Cybersecurity Command & Telemetry Interface" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NEON BREACH // SEC-OPS COMMAND" />
+  <meta property="og:description" content="Encrypted Command & Real-Time Security Telemetry Interface" />
   <title>NEON BREACH // SEC-OPS COMMAND</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -152,9 +155,18 @@
           <div class="terminal-viewport-wrap">
             <div id="terminal-scan-line" class="terminal-scan-line" aria-hidden="true"></div>
             <div id="terminal-output" class="terminal-output" role="log" aria-live="off"></div>
-            <div class="terminal-cursor-line">
+            <div class="terminal-cursor-line" id="terminal-prompt-line">
               <span class="prompt-prefix">root@neon-breach:~#</span>
               <span id="terminal-typing-buffer" class="typing-buffer"></span>
+              <input
+                id="terminal-user-input"
+                class="terminal-user-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-label="Terminal command input"
+              />
               <span class="terminal-cursor" aria-hidden="true">█</span>
             </div>
           </div>
@@ -312,6 +324,44 @@
           </div>
 
           <ul id="activity-feed" class="activity-feed" aria-live="off"></ul>
+        </section>
+
+        <!-- F. Node Topology & Hex Payload Stream -->
+        <section class="panel topology-panel" aria-label="Encrypted Node Topology and Hex Stream">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-indicator"></span>
+              <h2 class="panel-title">NODE_TOPOLOGY // HEX_STREAM</h2>
+            </div>
+            <span id="topology-status-tag" class="panel-tag">ROUTING</span>
+          </div>
+          <div class="topology-grid">
+            <svg class="topology-svg" viewBox="0 0 320 92" role="img" aria-label="Encrypted node routing graph">
+              <line class="topo-link" x1="34" y1="46" x2="116" y2="22" />
+              <line class="topo-link" x1="34" y1="46" x2="116" y2="70" />
+              <line class="topo-link" x1="116" y1="22" x2="208" y2="46" />
+              <line class="topo-link" x1="116" y1="70" x2="208" y2="46" />
+              <line class="topo-link" x1="208" y1="46" x2="286" y2="46" />
+
+              <circle class="topo-pulse" cx="34" cy="46" r="10" />
+              <circle class="topo-node" cx="34" cy="46" r="5" />
+              <text class="topo-label" x="34" y="66" text-anchor="middle">NODE-09</text>
+
+              <circle class="topo-node" cx="116" cy="22" r="4.5" />
+              <text class="topo-label" x="116" y="13" text-anchor="middle">RELAY-04</text>
+
+              <circle class="topo-node" cx="116" cy="70" r="4.5" />
+              <text class="topo-label" x="116" y="85" text-anchor="middle">GW-443</text>
+
+              <circle class="topo-node" cx="208" cy="46" r="5" />
+              <text class="topo-label" x="208" y="66" text-anchor="middle">PROXY-X</text>
+
+              <circle class="topo-pulse topo-pulse-core" cx="286" cy="46" r="10" />
+              <circle class="topo-node" cx="286" cy="46" r="5.5" />
+              <text class="topo-label" x="286" y="66" text-anchor="middle">CORE-SEC</text>
+            </svg>
+            <pre id="hex-stream-output" class="hex-stream-output" aria-live="off">0x00A0: 4E 45 4F 4E 20 42 52 45  41 43 48 00</pre>
+          </div>
         </section>
       </aside>
     </main>

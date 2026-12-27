@@ -123,6 +123,62 @@ body.state-alert .glitch-text::after,
   100% { clip-path: inset(5% 0 75% 0); transform: translate(1px, 0); }
 }
 
+/* Topology Link Flow & Pulse */
+@keyframes topoFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.topo-link {
+  animation: topoFlow 1.6s linear infinite;
+}
+
+@keyframes topoPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.35); opacity: 0.15; }
+}
+
+.topo-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: topoPulse 1.8s ease-in-out infinite;
+}
+
+/* Micro Screen Shake on Critical Alerts */
+@keyframes microShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5px, 1px); }
+  40% { transform: translate(1.5px, -1px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 1px); }
+}
+
+body.state-alert .app-shell {
+  animation: microShake 0.45s ease-in-out;
+}
+
+/* CRT Power-Off Collapse */
+@keyframes crtPowerOff {
+  0% {
+    transform: scale(1, 1);
+    filter: brightness(1.4);
+  }
+  55% {
+    transform: scale(1.04, 0.015);
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: scale(0, 0.005);
+    filter: brightness(0);
+    opacity: 0;
+  }
+}
+
+body.state-poweroff .app-shell {
+  animation: crtPowerOff 0.34s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .terminal-cursor,
@@ -133,7 +189,11 @@ body.state-alert .glitch-text::after,
   .warning-icon,
   .countdown-number.is-ticking,
   .glitch-text::before,
-  .glitch-text::after {
+  .glitch-text::after,
+  .topo-link,
+  .topo-pulse,
+  body.state-alert .app-shell,
+  body.state-poweroff .app-shell {
     animation: none !important;
   }
 }
