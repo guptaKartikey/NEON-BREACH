@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020503" />
+  <meta name="description" content="NEON BREACH // Cybersecurity Command & Telemetry Interface" />
+  <title>NEON BREACH // SEC-OPS COMMAND</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="state-boot">
+  <!-- Matrix Falling Characters Background -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Scanlines, Vignette & Alert Flash Layers -->
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+  <div id="alert-flash-overlay" class="alert-flash-overlay" aria-hidden="true"></div>
+
+  <!-- Stage 5: Cinematic Countdown Overlay -->
+  <div id="countdown-overlay" class="countdown-overlay" aria-hidden="true">
+    <div class="countdown-grid"></div>
+    <div class="countdown-content">
+      <div class="countdown-kicker">CRITICAL SYSTEM OVERRIDE</div>
+      <div id="countdown-number" class="countdown-number">10</div>
+      <div id="countdown-subtext" class="countdown-subtext">CORE INTEGRITY LOCKDOWN IN PROGRESS</div>
+      <div class="countdown-bar-track">
+        <div id="countdown-bar-fill" class="countdown-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Command Center Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- A. Top Navigation -->
+    <header class="top-nav">
+      <div class="brand-cluster">
+        <span id="status-light" class="status-light status-active" aria-hidden="true"></span>
+        <div class="brand-title-wrap">
+          <h1 class="brand-title glitch-text" data-text="NEON BREACH">NEON BREACH</h1>
+          <span class="brand-subtitle">NODE-09 // SEC-OPS COMMAND</span>
+        </div>
+      </div>
+
+      <div class="nav-telemetry">
+        <div class="telemetry-pill" title="Encrypted Channel">
+          <span class="pill-dot"></span>
+          <span class="pill-label">LINK</span>
+          <span id="nav-connection-status" class="pill-value">ESTABLISHING</span>
+        </div>
+
+        <div class="telemetry-pill" title="Network Interface">
+          <span class="signal-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="pill-label">NET</span>
+          <span id="nav-network-status" class="pill-value">SYNC</span>
+        </div>
+
+        <div class="telemetry-pill clock-pill">
+          <span class="pill-label">UTC</span>
+          <time id="digital-clock" class="pill-value">00:00:00</time>
+        </div>
+
+        <div class="nav-controls">
+          <button
+            id="btn-sound-toggle"
+            class="ctrl-btn"
+            type="button"
+            aria-label="Toggle Sound Effects"
+            aria-pressed="true"
+            title="Toggle Audio"
+          >
+            <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path id="sound-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path id="sound-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="sound-btn-label" class="ctrl-label">AUDIO</span>
+          </button>
+
+          <button
+            id="btn-fullscreen-toggle"
+            class="ctrl-btn"
+            type="button"
+            aria-label="Toggle Fullscreen"
+            aria-pressed="false"
+            title="Toggle Fullscreen"
+          >
+            <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path id="fs-icon-path" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+            <span id="fullscreen-btn-label" class="ctrl-label">FULL</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="command-grid">
+      <!-- Left / Primary Column: Terminal + Warning Panel -->
+      <section class="primary-column">
+        <!-- E. Warning Panel -->
+        <section id="warning-panel" class="panel warning-panel" aria-live="polite">
+          <div class="warning-icon-wrap" aria-hidden="true">
+            <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="warning-body">
+            <div class="warning-header">
+              <span id="warning-badge" class="warning-badge">PERIMETER MONITOR</span>
+              <span id="warning-code" class="warning-code">SEC-LVL // NOMINAL</span>
+            </div>
+            <div id="warning-message" class="warning-message">
+              Continuous heuristic packet inspection active across primary gateway.
+            </div>
+          </div>
+          <div class="warning-scan-track">
+            <div id="warning-scan-bar" class="warning-scan-bar"></div>
+          </div>
+        </section>
+
+        <!-- B. Main Terminal -->
+        <section class="panel terminal-panel" aria-label="Main Command Terminal">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-indicator"></span>
+              <h2 class="panel-title">CORE_TERMINAL // tty0</h2>
+            </div>
+            <div class="panel-meta">
+              <span id="stage-indicator" class="stage-badge">STAGE 01: INIT</span>
+              <span id="scan-percent-badge" class="scan-badge">00%</span>
+            </div>
+          </div>
+
+          <div class="terminal-viewport-wrap">
+            <div id="terminal-scan-line" class="terminal-scan-line" aria-hidden="true"></div>
+            <div id="terminal-output" class="terminal-output" role="log" aria-live="off"></div>
+            <div class="terminal-cursor-line">
+              <span class="prompt-prefix">root@neon-breach:~#</span>
+              <span id="terminal-typing-buffer" class="typing-buffer"></span>
+              <span class="terminal-cursor" aria-hidden="true">█</span>
+            </div>
+          </div>
+
+          <div class="terminal-footer">
+            <span>STREAM: ENCRYPTED AES-256-GCM</span>
+            <span id="terminal-line-count">BUFFER: 000 LINES</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- Right / Secondary Column: Security Dashboard + Activity Monitor -->
+      <aside class="secondary-column">
+        <!-- C. Security Dashboard -->
+        <section class="panel dashboard-panel" aria-label="Security Telemetry Dashboard">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-indicator"></span>
+              <h2 class="panel-title">SECURITY_TELEMETRY</h2>
+            </div>
+            <span id="dashboard-mode-tag" class="panel-tag">LIVE</span>
+          </div>
+
+          <div id="dashboard-cards" class="dashboard-cards">
+            <!-- Network Status -->
+            <article class="metric-card" data-metric="network">
+              <div class="metric-top">
+                <span class="metric-name">Network Status</span>
+                <span class="metric-dot"></span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="val-network">94.2%</span>
+                <span class="metric-sub" id="sub-network">482 Mb/s</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-network" style="width: 94%"></div>
+              </div>
+            </article>
+
+            <!-- System Monitoring -->
+            <article class="metric-card" data-metric="monitoring">
+              <div class="metric-top">
+                <span class="metric-name">System Monitoring</span>
+                <span class="metric-dot"></span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="val-monitoring">38.6%</span>
+                <span class="metric-sub" id="sub-monitoring">16 THREADS</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-monitoring" style="width: 39%"></div>
+              </div>
+            </article>
+
+            <!-- Connection Status -->
+            <article class="metric-card" data-metric="connection">
+              <div class="metric-top">
+                <span class="metric-name">Connection Status</span>
+                <span class="metric-dot"></span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="val-connection">12 ms</span>
+                <span class="metric-sub" id="sub-connection">TLS-1.3</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-connection" style="width: 88%"></div>
+              </div>
+            </article>
+
+            <!-- Security Analysis -->
+            <article class="metric-card" data-metric="analysis">
+              <div class="metric-top">
+                <span class="metric-name">Security Analysis</span>
+                <span class="metric-dot"></span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="val-analysis">82.0%</span>
+                <span class="metric-sub" id="sub-analysis">HEURISTIC</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-analysis" style="width: 82%"></div>
+              </div>
+            </article>
+
+            <!-- Processing Activity -->
+            <article class="metric-card" data-metric="processing">
+              <div class="metric-top">
+                <span class="metric-name">Processing Activity</span>
+                <span class="metric-dot"></span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="val-processing">61.4%</span>
+                <span class="metric-sub" id="sub-processing">DAEMONS OK</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-processing" style="width: 61%"></div>
+              </div>
+            </article>
+
+            <!-- System Integrity -->
+            <article class="metric-card" data-metric="integrity">
+              <div class="metric-top">
+                <span class="metric-name">System Integrity</span>
+                <span class="metric-dot"></span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="val-integrity">99.8%</span>
+                <span class="metric-sub" id="sub-integrity">VERIFIED</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-integrity" style="width: 99%"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- D. Activity Monitor -->
+        <section class="panel activity-panel" aria-label="Live Activity Monitor">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-indicator"></span>
+              <h2 class="panel-title">ACTIVITY_MONITOR</h2>
+            </div>
+            <span class="panel-tag">REALTIME</span>
+          </div>
+
+          <div class="activity-bars">
+            <div class="proc-row">
+              <div class="proc-meta">
+                <span>PACKET_INSPECT</span>
+                <span id="proc-val-1">74%</span>
+              </div>
+              <div class="progress-track slim">
+                <div id="proc-bar-1" class="progress-fill" style="width: 74%"></div>
+              </div>
+            </div>
+            <div class="proc-row">
+              <div class="proc-meta">
+                <span>CRYPTO_SYNC</span>
+                <span id="proc-val-2">89%</span>
+              </div>
+              <div class="progress-track slim">
+                <div id="proc-bar-2" class="progress-fill" style="width: 89%"></div>
+              </div>
+            </div>
+            <div class="proc-row">
+              <div class="proc-meta">
+                <span>FIREWALL_HOOK</span>
+                <span id="proc-val-3">52%</span>
+              </div>
+              <div class="progress-track slim">
+                <div id="proc-bar-3" class="progress-fill" style="width: 52%"></div>
+              </div>
+            </div>
+          </div>
+
+          <ul id="activity-feed" class="activity-feed" aria-live="off"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modular JavaScript Engine -->
+  <script src="js/matrix.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fullscreen.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

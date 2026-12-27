@@ -1,0 +1,121 @@
+/* ==========================================================================
+   NEON BREACH // Mobile & Tablet Responsive Layout
+   Optimized for Android Chrome, iPhone Safari, Tablets, and Desktops
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .command-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .terminal-panel {
+    min-height: 320px;
+    max-height: 48vh;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 8px 10px 12px;
+    gap: 10px;
+  }
+
+  .top-nav {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .brand-cluster {
+    justify-content: space-between;
+  }
+
+  .brand-title {
+    font-size: 1.08rem;
+    letter-spacing: 0.14em;
+  }
+
+  .nav-telemetry {
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .telemetry-pill {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+  }
+
+  .ctrl-btn {
+    padding: 6px 9px;
+    min-height: 36px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .terminal-panel {
+    min-height: 270px;
+    max-height: 44vh;
+  }
+
+  .terminal-output,
+  .terminal-cursor-line {
+    font-size: 0.78rem;
+  }
+
+  .warning-message {
+    white-space: normal;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .clock-pill {
+    display: none;
+  }
+
+  .ctrl-label {
+    display: none;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric-value {
+    font-size: 0.94rem;
+  }
+
+  .panel-header {
+    padding: 8px 10px;
+  }
+
+  .terminal-viewport-wrap {
+    padding: 10px;
+  }
+}
+
+/* Landscape Mobile Optimization */
+@media (max-height: 520px) and (orientation: landscape) {
+  .app-shell {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .command-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .terminal-panel {
+    min-height: 220px;
+    max-height: none;
+  }
+}
