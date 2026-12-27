@@ -239,7 +239,7 @@
         this.countdownOverlayEl.setAttribute('aria-hidden', 'false');
       }
 
-      let count = 10;
+      let count = 5;
       const renderTick = () => {
         if (this.countdownNumEl) {
           this.countdownNumEl.textContent = String(count);
@@ -248,7 +248,7 @@
           this.countdownNumEl.classList.add('is-ticking');
         }
         if (this.countdownBarEl) {
-          this.countdownBarEl.style.width = `${(count / 10) * 100}%`;
+          this.countdownBarEl.style.width = `${(count / 5) * 100}%`;
         }
         if (this.audio) {
           this.audio.playCountdownTick(count);
