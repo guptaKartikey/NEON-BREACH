@@ -27,8 +27,8 @@
     const matrix = new window.NeonMatrix('matrix-canvas');
     matrix.start();
 
-    const audio = new window.NeonAudio('btn-sound-toggle', 'sound-btn-label');
-    new window.NeonFullscreen('btn-fullscreen-toggle', 'fullscreen-btn-label');
+    const audio = new window.NeonAudio();
+    new window.NeonFullscreen();
 
     const terminal = new window.NeonTerminal({
       outputId: 'terminal-output',

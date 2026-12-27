@@ -1,52 +1,45 @@
 /**
- * NEON BREACH // Optional Fullscreen Controller
- * Enters/exits fullscreen strictly on explicit user action; ESC works natively.
+ * NEON BREACH // Fullscreen Controller
+ * Attempts fullscreen on load and falls back to first user interaction per browser policy.
+ * ESC and normal browser navigation always remain enabled.
  */
 (function (global) {
   'use strict';
 
   class FullscreenController {
-    constructor(buttonId, labelId) {
-      this.btn = document.getElementById(buttonId);
-      this.labelEl = document.getElementById(labelId);
-      if (!this.btn) return;
+    constructor() {
+      this.attemptedOnInteraction = false;
+      this.onFirstInteraction = this.onFirstInteraction.bind(this);
+      this.init();
+    }
 
-      this.updateState = this.updateState.bind(this);
-      this.toggle = this.toggle.bind(this);
+    init() {
+      this.requestFullscreen();
 
-      this.btn.addEventListener('click', this.toggle);
-      document.addEventListener('fullscreenchange', this.updateState);
-      document.addEventListener('webkitfullscreenchange', this.updateState);
-      this.updateState();
+      ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, this.onFirstInteraction, { passive: true, once: true });
+      });
     }
 
     isFullscreen() {
       return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     }
 
-    toggle() {
-      if (this.isFullscreen()) {
-        const exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (exit) {
-          Promise.resolve(exit.call(document)).catch(() => {});
-        }
-      } else {
-        const root = document.documentElement;
-        const enter = root.requestFullscreen || root.webkitRequestFullscreen;
-        if (enter) {
+    requestFullscreen() {
+      if (this.isFullscreen()) return;
+      const root = document.documentElement;
+      const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (enter) {
+        try {
           Promise.resolve(enter.call(root)).catch(() => {});
-        }
+        } catch (_) {}
       }
     }
 
-    updateState() {
-      const active = this.isFullscreen();
-      if (this.btn) {
-        this.btn.setAttribute('aria-pressed', String(active));
-      }
-      if (this.labelEl) {
-        this.labelEl.textContent = active ? 'EXIT' : 'FULL';
-      }
+    onFirstInteraction() {
+      if (this.attemptedOnInteraction) return;
+      this.attemptedOnInteraction = true;
+      this.requestFullscreen();
     }
   }
 
