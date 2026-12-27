@@ -62,6 +62,7 @@
       this.countdownNumEl = document.getElementById('countdown-number');
       this.countdownBarEl = document.getElementById('countdown-bar-fill');
       this.blackScreenOverlayEl = document.getElementById('black-screen-overlay');
+      this.blackoutPopupEl = document.getElementById('blackout-status-popup');
 
       this.timers = [];
       this.scanInterval = null;
@@ -289,6 +290,17 @@
         }
         if (this.matrix) this.matrix.stop();
         if (this.dashboard) this.dashboard.stop();
+
+        if (this.blackoutPopupEl) {
+          this.blackoutPopupEl.classList.add('is-visible');
+          if (this.audio) this.audio.playNotification();
+
+          setTimeout(() => {
+            if (this.blackoutPopupEl) {
+              this.blackoutPopupEl.classList.remove('is-visible');
+            }
+          }, 2000);
+        }
       }, 320);
     }
 

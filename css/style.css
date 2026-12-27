@@ -948,6 +948,9 @@ body.state-alert .hex-stream-output {
   position: fixed;
   inset: 0;
   z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: #000000;
   opacity: 0;
   visibility: hidden;
@@ -959,6 +962,39 @@ body.state-alert .hex-stream-output {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+.blackout-status-popup {
+  padding: 22px 34px;
+  border: 1px solid var(--border-green-strong);
+  background: rgba(2, 14, 7, 0.94);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 32px rgba(0, 255, 102, 0.35), inset 0 0 16px rgba(0, 255, 102, 0.12);
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.blackout-status-popup.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.blackout-popup-line {
+  font-size: clamp(1.15rem, 4vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--neon-green-bright);
+  text-shadow: 0 0 14px var(--neon-green-glow);
+  margin-bottom: 6px;
+}
+
+.blackout-popup-sub {
+  font-size: clamp(0.9rem, 3vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--text-white);
 }
 
 /* Global Alert State Overrides */
